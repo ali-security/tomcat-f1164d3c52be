@@ -389,6 +389,17 @@ public class AsyncContextImpl implements AsyncContext, AsyncContextCallback {
     }
 
 
+    /**
+     * Has error processing started for this asynchronous request? This is set before any
+     * {@link AsyncListener#onError(AsyncEvent)} is called.
+     *
+     * @return {@code true} if {@link #setErrorState(Throwable, boolean)} has been called since the last recycle
+     */
+    public boolean isErrorProcessingStarted() {
+        return hasErrorProcessingStarted.get();
+    }
+
+
     public void setErrorState(Throwable t, boolean fireOnError) {
         if (!hasErrorProcessingStarted.compareAndSet(false, true)) {
             // Skip duplicate error processing
